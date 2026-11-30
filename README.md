@@ -4,7 +4,7 @@ lsp semantic token highlighting for [vis](https://github.com/martanne/vis) and [
 
 ![the same c++ with tree-sitter only and with clangd's semantic tokens on top](screenshots/compare.png)
 
-clangd knows what tree-sitter can't: `Red` and `Blue` after `Color::` are enum members, so they take the constant color of their declaration
+clangd knows what tree-sitter can't: `square` is a macro, `side`, `pixel` and `color` are parameters wherever they're used, and `Red` and `Blue` after `Color::` are enum members. with rime, macros are lime, parameters peach and constants pink
 
 ### install
 
