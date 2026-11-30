@@ -558,4 +558,23 @@ vis:command_register("semantic-tokens-refresh", function(_, _, win)
   M.refresh(win)
 end, "Re-request LSP semantic tokens for the current file")
 
+-- Semantic styles for code from an open file shown elsewhere, like a popup: text is the
+-- file's content from byte first on. Returns { from, to, style } ranges in text (from 0,
+-- to exclusive) for the cached tokens that fall in it and still match it; empty when the
+-- file has no tokens
+function M.styles_for(path, first, text)
+  local st = M.enabled and cache[path]
+  local out = {}
+  for _, tok in ipairs(st and st.tokens or {}) do
+    local from = tok.start - first
+    if from >= 0 and from + tok.len <= #text and text:sub(from + 1, from + tok.len) == tok.text then
+      local spec = resolve_style(tok.type, tok.mods)
+      if spec then
+        out[#out + 1] = { from, from + tok.len, spec }
+      end
+    end
+  end
+  return out
+end
+
 return M

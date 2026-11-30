@@ -36,6 +36,7 @@ require("plugins/vis-semantic-tokens").attach(lspc)
 ~ skips `variable`, `property`, `keyword`, `comment`, `string`, `number` and `operator` by default so tree-sitter's finer keyword and punctuation colors stay intact\
 ~ works with standard lsp token names and roslyn/omnisharp names (`class name`, `method name`, etc.)\
 ~ asks again, up to 3 times in a row, when the server drops a request because the text changed (`ContentModified`, `RequestCancelled`): omnisharp does after a format on save\
+~ `styles_for(path, first, text)` gives an open file's cached tokens for a piece of it shown elsewhere, like [vis-peek](https://github.com/w0x7y/vis-peek)'s popup\
 ~ adds `:semantic-tokens-refresh` to force a refresh
 
 ### config
