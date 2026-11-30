@@ -2,7 +2,7 @@
 -- Hooks into any vis-lspc setup without patching it: advertises semanticTokens
 -- capabilities, requests textDocument/semanticTokens/full on open and change,
 -- handles workspace/semanticTokens/refresh, and layers semantic highlights over
--- vis's base syntax highlighter (LPeg or vis-treesitter).
+-- vis's base syntax highlighter (LPeg or vis-ts-highlight).
 
 local M = {
   enabled = true,

@@ -1,6 +1,6 @@
 # vis-semantic-tokens
 
-lsp semantic token highlighting for [vis](https://github.com/martanne/vis) and [vis-lspc](https://git.sr.ht/~mcepl/vis-lspc). hooks into any `vis-lspc` setup without patching it, and layers semantic highlights over vis's lpeg lexer or [vis-treesitter](https://github.com/w0x7y/vis-treesitter)
+lsp semantic token highlighting for [vis](https://github.com/martanne/vis) and [vis-lspc](https://git.sr.ht/~mcepl/vis-lspc). hooks into any `vis-lspc` setup without patching it, and layers semantic highlights over vis's lpeg lexer or [vis-ts-highlight](https://github.com/w0x7y/vis-ts-highlight)
 
 ![the same c++ with tree-sitter only and with clangd's semantic tokens on top](screenshots/compare.png)
 
