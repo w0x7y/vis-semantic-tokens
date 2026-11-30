@@ -35,6 +35,7 @@ require("plugins/vis-semantic-tokens").attach(lspc)
 ~ decodes utf-16 delta-encoded tokens and only paints ranges whose text still matches the buffer\
 ~ skips `variable`, `property`, `keyword`, `comment`, `string`, `number` and `operator` by default so tree-sitter's finer keyword and punctuation colors stay intact\
 ~ works with standard lsp token names and roslyn/omnisharp names (`class name`, `method name`, etc.)\
+~ asks again, up to 3 times in a row, when the server drops a request because the text changed (`ContentModified`, `RequestCancelled`): omnisharp does after a format on save\
 ~ adds `:semantic-tokens-refresh` to force a refresh
 
 ### config

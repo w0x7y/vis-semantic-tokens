@@ -364,7 +364,19 @@ local function hook_server(ls, lspc)
         st.inflight = false
       end
 
+      -- ContentModified or RequestCancelled: the server dropped the answer because the text
+      -- changed under it (OmniSharp does on the didSave after a format on save), and the
+      -- spec says to ask again. Up to 3 times in a row, so a stuck server can't loop us
+      local err = method_response.error
+      if err and (err.code == -32801 or err.code == -32800) and st and (st.retries or 0) < 3 then
+        st.retries = (st.retries or 0) + 1
+        st.dirty = true
+      end
+
       if not method_response.error and method_response.result and method_response.result.data and ctx then
+        if st then
+          st.retries = 0
+        end
         local provider = self.capabilities and self.capabilities.semanticTokensProvider
         local legend = type(provider) == "table" and provider.legend or nil
         if st then
