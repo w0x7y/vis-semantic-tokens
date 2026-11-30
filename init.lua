@@ -370,9 +370,10 @@ local function hook_server(ls, lspc)
         if st then
           st.tokens = decode_tokens(method_response.result.data, legend, ctx.content)
         end
-        local win = find_window_for_path(ctx.path)
-        if win then
-          win:draw()
+        -- vis:redraw, not win:draw: that redraws the text without highlighting it
+        -- again, so the tokens showed only on the next key press
+        if find_window_for_path(ctx.path) then
+          vis:redraw()
         end
       end
 
